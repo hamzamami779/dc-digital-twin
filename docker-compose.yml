@@ -1,0 +1,61 @@
+# Data center digital twin - step 1
+# Starts a TimescaleDB database and Grafana on your PC.
+# Usage:  docker compose up -d     (stop with: docker compose down)
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: dctwin-db
+    shm_size: 1g          # PostgreSQL needs more than Docker's 64 MB default for parallel queries
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dctwin
+      POSTGRES_USER: dctwin
+      POSTGRES_PASSWORD: dctwin_local   # local-only demo password, change it if you expose the port
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dctwin -d dctwin"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: dctwin-grafana
+    restart: unless-stopped
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      renderer:
+        condition: service_started
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin   # Grafana asks you to change it at first login
+      GF_USERS_DEFAULT_THEME: dark
+      # Image rendering (PNG export of panels/dashboards) via the renderer container
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+      GF_RENDERING_RENDERER_TOKEN: dctwin-render-local
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  renderer:
+    image: grafana/grafana-image-renderer:latest
+    container_name: dctwin-renderer
+    restart: unless-stopped
+    environment:
+      AUTH_TOKEN: dctwin-render-local   # must match GF_RENDERING_RENDERER_TOKEN above
+    expose:
+      - "8081"
+
+volumes:
+  db-data:
+  grafana-data:

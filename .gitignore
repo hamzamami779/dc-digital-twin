@@ -1,0 +1,18 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Raw data: too large for git, see data/README.md to download it
+data/*.parquet
+data/*.xlsx
+data/weather/*
+!data/weather/README.md
+
+# Large simulation outputs (24 simulated years, ~38 MB); summaries are kept
+results/sim/steps/
+
+# Local logs and personal files
+logs/
+_local/
+*.log

@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: TimescaleDB
+    uid: timescale
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: timescaledb:5432
+    user: dctwin
+    isDefault: true
+    jsonData:
+      database: dctwin
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: true
+    secureJsonData:
+      password: dctwin_local

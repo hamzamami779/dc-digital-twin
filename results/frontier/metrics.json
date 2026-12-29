@@ -1,0 +1,41 @@
+{
+  "test_period": [
+    "2023-10-01",
+    "2023-12-31"
+  ],
+  "chronological": {
+    "persistence": {
+      "mae_kw": 71.8,
+      "rmse_kw": 100.9,
+      "r2": -0.415,
+      "pue_mae": 0.00611,
+      "pue_within_0_01_pct": 83.4
+    },
+    "twin": {
+      "mae_kw": 44.8,
+      "rmse_kw": 59.0,
+      "r2": 0.515,
+      "pue_mae": 0.00375,
+      "pue_within_0_01_pct": 96.1
+    },
+    "surrogate_from_plant_state": {
+      "mae_kw": 55.1,
+      "rmse_kw": 70.3,
+      "r2": 0.311,
+      "pue_mae": 0.0047,
+      "pue_within_0_01_pct": 91.8
+    }
+  },
+  "random_split_surrogate": {
+    "mae_kw": 33.3,
+    "rmse_kw": 47.9,
+    "r2": 0.649,
+    "pue_mae": 0.00297,
+    "pue_within_0_01_pct": 97.2
+  },
+  "published_benchmark_arxiv_2601_02275": {
+    "mae_kw": 26.0,
+    "pue_within_0_01_pct": 98.7,
+    "split": "not stated"
+  }
+}

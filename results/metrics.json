@@ -1,0 +1,44 @@
+{
+  "test_period": [
+    "2024-09-01",
+    "2025-08-29"
+  ],
+  "test": {
+    "persistence": {
+      "mae_kw": 6.72,
+      "rmse_kw": 11.41,
+      "r2": 0.898,
+      "pue_mae": 0.0037,
+      "pue_within_0_01_pct": 94.3
+    },
+    "twin": {
+      "mae_kw": 6.74,
+      "rmse_kw": 11.16,
+      "r2": 0.902,
+      "pue_mae": 0.0041,
+      "pue_within_0_01_pct": 93.6
+    }
+  },
+  "cooling_model": {
+    "mae_kw": 5.49,
+    "r2": 0.559
+  },
+  "twin_feature_importance_kw": {
+    "ref_vs_7d": 1.52,
+    "d_wb_24h": 0.69,
+    "wetbulb_c": 0.68,
+    "d_rh_24h": 0.63,
+    "d_it_24h": 0.61,
+    "it_power_kw": 0.48,
+    "doy_cos": 0.27,
+    "temp_c": 0.25,
+    "temp_mean_24h": 0.16,
+    "hour_sin": 0.08,
+    "rh_pct": 0.07,
+    "doy_sin": 0.06,
+    "hour_cos": 0.02,
+    "d_temp_24h": 0.01,
+    "it_change_1h": -0.0,
+    "weekday": 0.0
+  }
+}

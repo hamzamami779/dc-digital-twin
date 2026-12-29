@@ -1,0 +1,27 @@
+{
+  "weather": "Paris-Orly typical year (TMYx 2011-2025)",
+  "simulations": 24,
+  "server_sensitivity_simulator_per_C": 0.0985,
+  "server_sensitivity_measured_per_C": [
+    0.0035,
+    0.005
+  ],
+  "break_even_sensitivity_per_C": 0.0131,
+  "cooling_saving_20_to_30C_mwh": 46.0,
+  "mean_inlet_rise_20_to_30C": 4.57,
+  "best_with_simulator_servers": {
+    "setpoint": 20.0,
+    "chw": 5.0,
+    "total_mwh": 874.627,
+    "pue": 1.137
+  },
+  "best_with_measured_servers": {
+    "setpoint": 30.0,
+    "chw": 10.0,
+    "total_mwh": 843.609,
+    "pue": 1.076
+  },
+  "measured_servers_saving_vs_20C_pct": 3.5,
+  "measured_servers_cooling_saving_pct": 43.9,
+  "chiller_hours_at_20C": 3723.0
+}
