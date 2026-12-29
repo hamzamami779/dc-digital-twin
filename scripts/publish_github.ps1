@@ -20,7 +20,8 @@ if (-not (Test-Path ".git")) { git init -b main 2>&1 | Out-Host }
 git config user.name "Hamza Mami"
 git config user.email "$user@users.noreply.github.com"   # keeps your real e-mail private
 git add -A 2>&1 | Out-Host
-git commit -m "Data center digital twin: real data pipeline, ML models, EnergyPlus simulation" 2>&1 | Out-Host
+$msg = if (git rev-parse --verify HEAD 2>$null) { "Update " + (Get-Date -Format "yyyy-MM-dd HH:mm") } else { "Data center digital twin: real data pipeline, ML models, EnergyPlus simulation" }
+git commit -m $msg 2>&1 | Out-Host
 Write-Host "`nFiles in the repository:" -ForegroundColor Cyan
 git ls-files | Measure-Object | ForEach-Object { Write-Host "  $($_.Count) files" }
 

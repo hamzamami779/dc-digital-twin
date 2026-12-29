@@ -17,6 +17,10 @@ A personal end-to-end project on data center energy: **10 years of real operatin
 | ![PUE trap](docs/images/pue_trap.png) | ![Break-even](docs/images/break_even_sensitivity.png) |
 | ![Model on unseen period](docs/images/overhead_actual_vs_pred.png) | ![What-if cooling](docs/images/whatif_cooling_vs_wetbulb.png) |
 
+### Frontier dashboard (ORNL, 2023)
+
+![Frontier dashboard](docs/images/frontier_dashboard.png)
+
 ## Architecture
 
 ```mermaid
