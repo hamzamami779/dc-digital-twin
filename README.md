@@ -21,6 +21,12 @@ A personal end-to-end project on data center energy: **10 years of real operatin
 
 ![Frontier dashboard](docs/images/frontier_dashboard.png)
 
+### Simulated air-cooled hall, Paris (Sinergym + EnergyPlus)
+
+![Paris simulation dashboard](docs/images/sim_paris_dashboard.png)
+
+Cooling and chiller power are concentrated May–October; in winter the economizer does almost all the work. Total energy by setpoint (left) flips depending on the server model, while PUE (right) improves with every degree.
+
 ## Architecture
 
 ```mermaid
